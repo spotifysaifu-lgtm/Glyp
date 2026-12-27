@@ -1,23 +1,20 @@
-name: Build DotBeat V3
+name: Build DotBeat V5
 on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: rm -rf DotBeat-V3 && unzip -o dotbeat-v3.zip
+      - uses: actions/checkout@v5
+      - run: rm -rf DotBeat-V5 && unzip -o dotbeat-v5.zip
       - run: |
-          mkdir -p DotBeat-V3/app/libs
-          curl -fL -o DotBeat-V3/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
-      - uses: actions/setup-java@v4
+          mkdir -p DotBeat-V5/app/libs
+          curl -fL -o DotBeat-V5/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug --no-daemon
-        working-directory: DotBeat-V3
-      - run: cp DotBeat-V3/app/build/outputs/apk/debug/app-debug.apk DotBeat-V3.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DotBeat-V3
-          path: DotBeat-V3.apk
-          
+        working-directory: DotBeat-V5
+      - run: cp DotBeat-V5/app/build/outputs/apk/debug/app-debug.apk DotBeat-V5.apk
+      - uses: actions/upload-artifact@v5
+        with: { name: DotBeat-V5, path: DotBeat-V5.apk }
