@@ -1,22 +1,22 @@
-name: Build APK
+name: Build DotBeat
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o glyph-project.zip
+      - run: rm -rf DotBeat && unzip -o dotbeat.zip
       - run: |
-          mkdir -p GlyphNow/app/libs
-          curl -fL -o GlyphNow/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
+          mkdir -p DotBeat/app/libs
+          curl -fL -o DotBeat/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug --no-daemon
-        working-directory: GlyphNow
+        working-directory: DotBeat
+      - run: cp DotBeat/app/build/outputs/apk/debug/app-debug.apk DotBeat-1.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: GlyphNow-apk
-          path: GlyphNow/app/build/outputs/apk/debug/app-debug.apk
-          
+          name: DotBeat-1.0
+          path: DotBeat-1.0.apk
